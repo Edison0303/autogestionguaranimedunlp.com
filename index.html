@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIU Guaraní - Autogestión | Universidad Nacional de La Plata</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="unlp-header">
+    <div class="unlp-header-inner">
+      <div class="unlp-logo-block" style="cursor:pointer;" onclick="if(!document.getElementById('portalApp').classList.contains('hidden')) navigatePortal('inicio')">
+        <div class="unlp-motto">EDUCACIÓN<br>PÚBLICA<br>Y GRATUITA</div>
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Escudo UNLP">
+          <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#222222" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#222222" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <path d="M22 44 C24 34, 40 34, 42 44 Z" fill="#222"/>
+          <circle cx="32" cy="24" r="6" fill="none" stroke="#222" stroke-width="2"/>
+          <line x1="32" y1="12" x2="32" y2="18" stroke="#222" stroke-width="2"/>
+          <line x1="21" y1="16" x2="25" y2="20" stroke="#222" stroke-width="1.8"/>
+          <line x1="43" y1="16" x2="39" y2="20" stroke="#222" stroke-width="1.8"/>
+          <path d="M16 46 Q32 52 48 46" fill="none" stroke="#222" stroke-width="2"/>
+        </svg>
+        <div class="unlp-title">UNIVERSIDAD<br>NACIONAL<br>DE LA PLATA</div>
+      </div>
+      <div id="headerUserArea" class="unlp-user-area hidden">
+        <div class="unlp-user-top">
+          <div class="msg-badge" title="Mensajes">✉ <span>0</span></div>
+          <div class="user-dropdown-wrap">
+            <button type="button" class="user-dropdown-btn" onclick="toggleMenu('userMenu')">
+              👤 Carlos GUANOLEMA GUAMAN ▾
+            </button>
+            <div id="userMenu" class="user-dropdown-menu hidden">
+              <button type="button" onclick="navigatePortal('datos')">Mis datos personales</button>
+              <button type="button" onclick="logoutPortal()">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+        <div class="propuesta-line">Propuesta: <strong>Medicina</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="loginScreen">
+    <nav class="main-nav-bar">
+      <div class="main-nav-inner">
+        <button type="button" class="nav-btn active" onclick="showLoginInfo('acceso', this)">Acceso</button>
+        <button type="button" class="nav-btn" onclick="showLoginInfo('fechas', this)">Fechas de Examen</button>
+        <button type="button" class="nav-btn" onclick="showLoginInfo('horarios', this)">Horarios de Cursadas</button>
+        <button type="button" class="nav-btn" onclick="showLoginInfo('validador', this)">Validador de Certificados</button>
+        <button type="button" class="nav-btn" onclick="showLoginInfo('ayuda', this)">Ayuda</button>
+      </div>
+    </nav>
+    <div class="login-container">
+      <div class="login-left">
+        <h2>Ingresá tus datos</h2>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="usernameInput">Usuario</label>
+            <input id="usernameInput" class="form-control" type="text" value="1723010607" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="passwordInput">Contraseña</label>
+            <input id="passwordInput" class="form-control" type="password" value="charles29" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-primary-siu">Ingresar</button>
+          <a href="#" class="forgot-link" onclick="showLoginNotice('Para recuperar tu clave o crear un usuario nuevo, comunicate con el Departamento de Alumnos de la Facultad de Ciencias Médicas.'); return false;">
+            ¿Olvidaste tu contraseña o sos un usuario nuevo?
+          </a>
+          <div id="loginFeedback" class="login-msg hidden"></div>
+        </form>
+        <div class="sso-card">
+          <h3>Acceso Único de la<br>UNLP</h3>
+          <button type="button" class="btn-sso" onclick="directSsoLogin()">Ingresar</button>
+          <p>Accedé con tus credenciales institucionales de la UNLP mediante el sistema de Acceso único (SSO).</p>
+        </div>
+      </div>
+      <div class="login-right" id="loginRightPanel">
+        <h2>SIU Guaraní</h2>
+        <p>Algunas de las cosas que podés hacer con este sistema son:</p>
+        <ul>
+          <li>Inscribirte a materias y exámenes.</li>
+          <li>Consultar el plan de tu propuesta.</li>
+          <li>Consultar tu historia académica.</li>
+          <li>Actualizar tus datos personales.</li>
+          <li>Recibir alertas sobre períodos de inscripción o vencimiento de exámenes finales.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="portalApp" class="hidden">
+    <nav class="main-nav-bar">
+      <div class="main-nav-inner">
+        <div class="nav-item"><button type="button" id="nav-materias" class="nav-btn" onclick="openModalMaterias()">Inscripción a Materias</button></div>
+        <div class="nav-item"><button type="button" id="nav-examenes" class="nav-btn" onclick="navigatePortal('examenes')">Inscripción a Exámenes</button></div>
+        <div class="nav-item">
+          <button type="button" id="nav-reportes" class="nav-btn" onclick="toggleMenu('menuReportes')">Reportes ▾</button>
+          <div id="menuReportes" class="dropdown-panel hidden">
+            <button type="button" onclick="navigatePortal('actuacion')">Actuación provisoria</button>
+            <button type="button" onclick="navigatePortal('agenda')">Agenda</button>
+            <button type="button" onclick="navigatePortal('historia')">Historia académica</button>
+            <button type="button" onclick="navigatePortal('inasistencias')">Inasistencias</button>
+            <button type="button" onclick="navigatePortal('mis_inscripciones')">Mis inscripciones</button>
+            <button type="button" onclick="navigatePortal('cronograma')">Cronograma de evaluaciones</button>
+            <button type="button" onclick="navigatePortal('oferta')">Oferta de comisiones</button>
+            <button type="button" onclick="navigatePortal('plan')">Plan de estudios</button>
+            <button type="button" onclick="navigatePortal('titulo')">Seguimiento de Solicitud de Título</button>
+            <button type="button" onclick="navigatePortal('readmision')">Reporte de Solicitudes de Readmisión</button>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button type="button" id="nav-encuestas" class="nav-btn" onclick="toggleMenu('menuEncuestas')">Encuestas ▾</button>
+          <div id="menuEncuestas" class="dropdown-panel hidden">
+            <button type="button" onclick="navigatePortal('encuestas_pend')">Encuestas pendientes</button>
+            <button type="button" onclick="navigatePortal('encuestas_resp')">Encuestas respondidas</button>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button type="button" id="nav-tramites" class="nav-btn" onclick="toggleMenu('menuTramites')">Trámites ▾</button>
+          <div id="menuTramites" class="dropdown-panel hidden">
+            <button type="button" onclick="navigatePortal('tramite_constancias')">Solicitar Constancias y Certificados</button>
+            <button type="button" onclick="navigatePortal('tramite_preinscripcion')">Preinscripción a Propuestas</button>
+            <button type="button" onclick="navigatePortal('tramite_certificacion')">Solicitar Certificación</button>
+            <button type="button" onclick="navigatePortal('tramite_becas')">Convocatorias a Becas</button>
+            <button type="button" onclick="navigatePortal('tramite_requisitos')">Requisitos de Ingreso</button>
+            <button type="button" onclick="navigatePortal('tramite_boleto')">Boleto estudiantil</button>
+            <button type="button" onclick="navigatePortal('tramite_usuario')">Solicitar Usuario UNLP</button>
+          </div>
+        </div>
+        <div class="nav-item"><button type="button" id="nav-datos" class="nav-btn" onclick="navigatePortal('datos')">Mis datos personales</button></div>
+      </div>
+    </nav>
+    <div class="sub-bar"><span>Perfil: Alumno ▾</span></div>
+    <main id="portalMainContent" class="portal-container"></main>
+  </div>
+
+  <div id="modalMaterias" class="modal-backdrop hidden" onclick="if(event.target===this) closeModalMaterias()">
+    <div class="modal-box">
+      <div class="modal-header"><h3>Aviso de Inscripción</h3><button type="button" class="modal-close-x" onclick="closeModalMaterias()">×</button></div>
+      <div class="modal-body">No existen períodos de inscripción vigentes.</div>
+      <div class="modal-footer"><button type="button" class="btn-modal-cerrar" onclick="closeModalMaterias()">Cerrar</button></div>
+    </div>
+  </div>
+
+  <button type="button" class="scroll-top-btn" title="Subir" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
