@@ -7,8 +7,8 @@ const VALID_USER = "1723010607";
       { codigo: "CS001", nombre: "Ciencias Sociales y Medicina", nota: "7", letra: "A", displayNota: "A (7)", estado: "Aprobado", fecha: "04/07/2023", anio: "2023", tipo: "Examen" },
       { codigo: "H0001", nombre: "Citología, Histología y Embriología", nota: "7", letra: "A", displayNota: "A (7)", estado: "Aprobado", fecha: "24/11/2023", anio: "2023", tipo: "Examen" },
       { codigo: "EP001", nombre: "Epidemiología", nota: "8", letra: "A", displayNota: "A (8)", estado: "Aprobado", fecha: "05/06/2025", anio: "2025", tipo: "Examen" },
-      { codigo: "FB001", nombre: "Fisiología y Física Biológica", nota: "", letra: "A", displayNota: "A (-)", estado: "Aprobado", fecha: "01/12/2026", anio: "2026", tipo: "Examen" },
-      { codigo: "HM001", nombre: "Historia de la Medicina", nota: "8", letra: "A", displayNota: "A (8)", estado: "Aprobado", fecha: "15/08/2025", anio: "2025", tipo: "Regularidad" },
+      { codigo: "FB001", nombre: "Fisiología y Física Biológica", nota: "", letra: "A", displayNota: "A (-)", estado: "Aprobado", fecha: "01/12/2026", anio: "2026", tipo: "Regularidad" },
+      { codigo: "HM001", nombre: "Historia de la Medicina", nota: "8", letra: "A", displayNota: "A (8)", estado: "Aprobado", fecha: "15/08/2025", anio: "2025", tipo: "Examen" },
       { codigo: "IFB01", nombre: "Informática Básica", nota: "8", letra: "A", displayNota: "A (8)", estado: "Aprobado", fecha: "05/03/2025", anio: "2025", tipo: "Examen" },
       { codigo: "IFM02", nombre: "Informática Médica", nota: "8", letra: "A", displayNota: "A (8)", estado: "Aprobado", fecha: "16/10/2025", anio: "2025", tipo: "Examen" },
       { codigo: "PG001", nombre: "Psicología Médica", nota: "7", letra: "A", displayNota: "A (7)", estado: "Aprobado", fecha: "10/06/2025", anio: "2025", tipo: "Examen" }
